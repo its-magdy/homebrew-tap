@@ -22,7 +22,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: Homebrew/actions/setup-homebrew@c262868c096d909fc278daa87ed9772967331ea3 # main
+      - uses: Homebrew/actions/setup-homebrew@61b401267256bb9c047d6d1481b176d5772a0ba7 # main
       - run: brew style its-magdy/tap
       # --except=specs: tl.rb keeps an explicit `version` (its URLs and update-tl.yml rely on it), which
       # audit flags as redundant with the version in the URL.
