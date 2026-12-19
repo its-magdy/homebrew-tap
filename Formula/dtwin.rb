@@ -1,8 +1,8 @@
 class Dtwin < Formula
   desc "Design Twin CLI and MCP server: read a Figma design to disk, no API key"
   homepage "https://github.com/its-magdy/design-twin"
-  url "https://registry.npmjs.org/@design-twin/dtwin/-/dtwin-0.2.1.tgz"
-  sha256 "a36b26e09c32ee3f07ef5efca456fd7e6a5ccec5dad0f15782ae42589aedb098"
+  url "https://registry.npmjs.org/@design-twin/dtwin/-/dtwin-0.2.2.tgz"
+  sha256 "84f4fd004adb94dd4ae5349a4b558adac9d8c40571f65ceb264a40de5d752fbd"
   license "MIT"
 
   depends_on "bun"
