@@ -63,9 +63,16 @@ jobs:
           # Check the tarball was built by design-twin's release workflow from this version's tag (the SLSA
           # provenance npm published with it), and only then take its SHA256. A swapped tarball fails here instead
           # of being written into the formula. npm signs the tarball's sha512, hence --digest-alg.
-          curl -fsSL --retry 3 "https://registry.npmjs.org/-/npm/v1/attestations/@design-twin%2fdtwin@${VERSION}" \
-            | jq -ce '.attestations[] | select(.predicateType == "https://slsa.dev/provenance/v1") | .bundle' \
-            > "$WORK/provenance.jsonl"
+          # npm serves the provenance a little after the tarball (v0.3.0: the tarball was there, this still 404ed), so wait
+          # for it too, up to ~5 min. Only the wait is lenient: with no provenance in the end, the release is refused.
+          ATTESTATIONS="https://registry.npmjs.org/-/npm/v1/attestations/@design-twin%2fdtwin@${VERSION}"
+          for i in $(seq 1 20); do
+            if curl -fsSL -o "$WORK/attestations.json" "$ATTESTATIONS" \
+              && jq -ce '.attestations[] | select(.predicateType == "https://slsa.dev/provenance/v1") | .bundle' \
+                "$WORK/attestations.json" > "$WORK/provenance.jsonl"; then break; fi
+            [ "$i" = 20 ] && { echo "::error::no SLSA provenance at $ATTESTATIONS after ~5 min — check the version's provenance on npm, then re-run this workflow"; exit 1; }
+            sleep 15
+          done
           gh attestation verify "$WORK/dtwin.tgz" --digest-alg sha512 \
             --bundle "$WORK/provenance.jsonl" \
             --repo its-magdy/design-twin \
