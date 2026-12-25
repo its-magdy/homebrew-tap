@@ -1,28 +1,28 @@
 class Tl < Formula
   desc "CLI-first translation tool with glossary enforcement and local models"
   homepage "https://github.com/its-magdy/translate-local"
-  version "0.5.21"
+  version "0.5.22"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/its-magdy/translate-local/releases/download/v#{version}/tl-darwin-arm64"
-      sha256 "714047e457cda5388626ba7ee65b6d2b9766b96883aa424f14c6fa560af66304"
+      sha256 "d40f75725fc4105c882fda399e9f4d7392dacfaa6c431af11ecba49c21664183"
     end
     on_intel do
       url "https://github.com/its-magdy/translate-local/releases/download/v#{version}/tl-darwin-x64"
-      sha256 "84d7fd1ea24ba086f7711ad115b1d089ef2fdb3f923a649fd670f11db2251fce"
+      sha256 "b6c9e37cda5674372b2a067b3bdb506c9676234665d74abe6b62be95758f15f8"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/its-magdy/translate-local/releases/download/v#{version}/tl-linux-arm64"
-      sha256 "773ad23153664144432dc1dacf855b50c018f6cdea59027990947e8e8af7640e"
+      sha256 "646904379eaad37129ca9da72a98f58d2f186939603d757bd994a5294211600b"
     end
     on_intel do
       url "https://github.com/its-magdy/translate-local/releases/download/v#{version}/tl-linux-x64"
-      sha256 "3f5397d43475560f9e10a6951e0f0ff3c1b4f80f40c5a3976ec6e0ee68d65cbd"
+      sha256 "15264ee74b41ac5e9f71b6eb5bc4bc859bd39f2d67d835b2e62cf3ef23f79502"
     end
   end
 
